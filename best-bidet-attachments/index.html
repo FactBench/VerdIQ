@@ -444,6 +444,11 @@ document.addEventListener('DOMContentLoaded', function() {
         animation: typewriter 2s steps(40) forwards;
     }
 
+    /* Phones: the one-line typing effect clips long subtitles, so let them wrap */
+    @media (max-width: 639px) {
+        .typewriter-text { white-space: normal; animation: none; }
+    }
+
     /* Ripple effect */
     .ripple {
         position: absolute;
@@ -4023,6 +4028,16 @@ function toggleFeatures(productId, button) {
 
     .review-list-link {
         transition: color 0.2s ease;
+    }
+
+    /* Phones: put "Read Review" under the title so long titles don't push it off screen */
+    @media (max-width: 639px) {
+        .review-list-item { flex-wrap: wrap; }
+        .review-list-item .flex-grow { min-width: 0; }
+        .review-list-item .w-10 { flex-shrink: 0; }
+        .review-list-item > div:first-child { flex-basis: 100%; }
+        .review-list-item h3 { overflow-wrap: break-word; }
+        .review-list-item .review-list-link { margin-left: 3.5rem; margin-top: 0.75rem; }
     }
 
     .review-list-link:hover {
